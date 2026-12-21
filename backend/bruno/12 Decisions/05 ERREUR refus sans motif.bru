@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR refus sans motif
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/decisions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "decision": "REJECT"
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}

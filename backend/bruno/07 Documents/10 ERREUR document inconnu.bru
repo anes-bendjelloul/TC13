@@ -1,0 +1,21 @@
+meta {
+  name: ERREUR document inconnu
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/documents/00000000-0000-0000-0000-000000000000
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+tests {
+  test("HTTP 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

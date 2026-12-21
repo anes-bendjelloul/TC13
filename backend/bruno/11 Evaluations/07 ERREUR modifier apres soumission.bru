@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR modifier apres soumission
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/evaluations/{{evaluationId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+body:json {
+  {
+    "comments": "x"
+  }
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: DRH demande des modifications
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/job-postings/{{postingId}}/review
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "action": "REQUEST_CHANGES",
+    "comment": "Faire valider les poids AHP"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("retour en brouillon", function () {
+    expect(res.body.status).to.equal('DRAFT');
+  });
+}

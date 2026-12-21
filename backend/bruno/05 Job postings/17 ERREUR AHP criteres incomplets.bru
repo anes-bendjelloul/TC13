@@ -1,0 +1,38 @@
+meta {
+  name: ERREUR AHP criteres incomplets
+  type: http
+  seq: 17
+}
+
+put {
+  url: {{baseUrl}}/job-postings/{{postingId}}/ahp
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "criteria_ids": [
+      "{{mandatoryCriterionId}}"
+    ],
+    "matrix": [
+      [
+        1
+      ]
+    ]
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code d'erreur AHP_CRITERIA_MISMATCH", function () {
+    expect(res.body.error.code).to.equal("AHP_CRITERIA_MISMATCH");
+  });
+}

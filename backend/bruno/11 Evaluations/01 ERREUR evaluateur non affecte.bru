@@ -1,0 +1,25 @@
+meta {
+  name: ERREUR evaluateur non affecte
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/interviews/{{interviewId}}/evaluations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluator2Token}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("HTTP 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

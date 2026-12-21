@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR demande inconnue
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/job-postings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "recruitment_request_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+tests {
+  test("HTTP 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

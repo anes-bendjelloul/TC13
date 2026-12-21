@@ -1,0 +1,25 @@
+meta {
+  name: Rechercher les documents d'un candidat
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/documents?candidate_id={{candidateId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("2 documents", function () {
+    expect(res.body.total).to.equal(2);
+  });
+}

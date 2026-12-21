@@ -1,0 +1,62 @@
+meta {
+  name: ERREUR role interdit (recruteur)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "structure_id": "{{structureId}}",
+    "title": "Chargé de clientèle",
+    "reason": "ACTIVITY_INCREASE",
+    "number_of_positions": 1,
+    "contract_type": "CDI",
+    "desired_start_date": "2027-04-01",
+    "urgency": "HIGH",
+    "need_summary": "Deux nouveaux contrats dans l'Ouest",
+    "missions": [
+      "Suivre le portefeuille clients",
+      "Prospecter à Oran et Tlemcen"
+    ],
+    "experience_level": "1 à 3 ans",
+    "skills": [
+      {
+        "name": "Anglais",
+        "family": "TECHNICAL",
+        "category": "MUST_HAVE",
+        "needed_day_one": true
+      },
+      {
+        "name": "Relation client",
+        "family": "BEHAVIORAL",
+        "category": "MUST_HAVE",
+        "needed_day_one": true
+      },
+      {
+        "name": "Outils CRM",
+        "family": "TECHNICAL",
+        "category": "NICE_TO_HAVE",
+        "learnable_after_hiring": true,
+        "learning_time": "3 semaines",
+        "internal_training": true,
+        "justification": "S'apprend rapidement en interne"
+      }
+    ]
+  }
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

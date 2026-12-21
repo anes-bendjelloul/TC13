@@ -1,0 +1,31 @@
+meta {
+  name: Deposer la lettre de motivation
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/documents
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:multipart-form {
+  candidate_id: {{candidateId}}
+  document_type: COVER_LETTER
+  file: @file(fixtures/lettre-sarah.pdf)
+}
+
+script:post-response {
+  bru.setVar("letterId", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

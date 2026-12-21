@@ -1,0 +1,26 @@
+meta {
+  name: DOXA API
+}
+
+headers {
+  @description("Let's Win !")
+  Benyamine: 12
+}
+
+vars:pre-request {
+  @description('whoa')
+  Youcef: Roukas
+}
+
+script:pre-request {
+  // Identifiant unique par exécution : évite les doublons d'emails entre deux runs.
+  if (!bru.getVar("runId")) {
+    bru.setVar("runId", String(Date.now()));
+  }
+}
+
+docs {
+  Collection de test de l'API DOXA (Training Camp XIII).
+  Lancer les dossiers dans l'ordre : chaque étape réutilise les identifiants de la précédente.
+  Prérequis : API démarrée et comptes de démo créés (python -m scripts.seed_dev).
+}

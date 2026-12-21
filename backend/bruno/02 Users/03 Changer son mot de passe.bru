@@ -1,0 +1,28 @@
+meta {
+  name: Changer son mot de passe
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/change-password
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{createdUserToken}}
+}
+
+body:json {
+  {
+    "current_password": "Password123!",
+    "new_password": "NewPassword123!"
+  }
+}
+
+tests {
+  test("HTTP 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

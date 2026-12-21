@@ -1,0 +1,25 @@
+meta {
+  name: Desistement du second evaluateur
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/interviews/{{interviewId}}/evaluators/{{evaluator2Id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{internalToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("un seul évaluateur", function () {
+    expect(res.body.evaluators.length).to.equal(1);
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Desactiver un compte
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/users/{{createdUserId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "is_active": false
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("désactivé", function () {
+    expect(res.body.is_active).to.equal(false);
+  });
+}

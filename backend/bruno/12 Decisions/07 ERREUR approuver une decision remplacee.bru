@@ -1,0 +1,25 @@
+meta {
+  name: ERREUR approuver une decision remplacee
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/decisions/{{noHireDecisionId}}/approve
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+
+  test("code d'erreur DECISION_SUPERSEDED", function () {
+    expect(res.body.error.code).to.equal("DECISION_SUPERSEDED");
+  });
+}

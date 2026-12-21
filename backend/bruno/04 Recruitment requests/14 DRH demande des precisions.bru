@@ -1,0 +1,33 @@
+meta {
+  name: DRH demande des precisions
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}/review
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "action": "REQUEST_CLARIFICATION",
+    "comment": "Distinguer l'indispensable de l'acquérable"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("pas un refus", function () {
+    expect(res.body.status).to.equal('NEEDS_CLARIFICATION');
+    expect(res.body.decided_by).to.equal(null);
+  });
+}

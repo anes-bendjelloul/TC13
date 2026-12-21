@@ -1,0 +1,33 @@
+meta {
+  name: Ajouter une competence
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}/skills
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "name": "Excel",
+    "family": "TECHNICAL",
+    "category": "NICE_TO_HAVE"
+  }
+}
+
+script:post-response {
+  bru.setVar("extraSkillId", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

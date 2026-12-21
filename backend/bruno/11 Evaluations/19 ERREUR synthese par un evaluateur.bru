@@ -1,0 +1,21 @@
+meta {
+  name: ERREUR synthese par un evaluateur
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/applications/{{applicationId}}/synthesis
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

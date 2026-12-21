@@ -1,0 +1,32 @@
+meta {
+  name: ERREUR score hors echelle
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/criterion-scores
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+body:json {
+  {
+    "scores": [
+      {
+        "criterion_id": "{{mandatoryCriterionId}}",
+        "score": 6
+      }
+    ]
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}

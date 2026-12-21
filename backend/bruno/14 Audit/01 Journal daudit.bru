@@ -1,0 +1,21 @@
+meta {
+  name: Journal d'audit
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/audit-logs?size=50
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

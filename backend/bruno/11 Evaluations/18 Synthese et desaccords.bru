@@ -1,0 +1,28 @@
+meta {
+  name: Synthese et desaccords
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/applications/{{applicationId}}/synthesis
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("désaccord détecté sur le critère obligatoire", function () {
+    const f = res.body.flagged_criteria;
+    expect(f.length).to.be.at.least(1);
+    expect(f[0].criterion_id).to.equal(bru.getVar('mandatoryCriterionId'));
+    expect(f[0].flag_reasons).to.include('SCORE_GAP');
+  });
+}

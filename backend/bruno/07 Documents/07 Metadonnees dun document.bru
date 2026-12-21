@@ -1,0 +1,21 @@
+meta {
+  name: Metadonnees d'un document
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/documents/{{cvId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

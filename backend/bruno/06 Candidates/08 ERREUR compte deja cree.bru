@@ -1,0 +1,31 @@
+meta {
+  name: ERREUR compte deja cree
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/candidates/{{candidateId}}/account
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "password": "{{candidatePassword}}"
+  }
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+
+  test("code d'erreur CANDIDATE_ALREADY_HAS_ACCOUNT", function () {
+    expect(res.body.error.code).to.equal("CANDIDATE_ALREADY_HAS_ACCOUNT");
+  });
+}

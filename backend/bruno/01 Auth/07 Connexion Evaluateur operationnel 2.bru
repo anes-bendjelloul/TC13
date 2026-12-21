@@ -1,0 +1,37 @@
+meta {
+  name: Connexion Evaluateur operationnel 2
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{evaluator2Email}}",
+    "password": "{{devPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("evaluator2Token", res.body.access_token);
+    bru.setEnvVar("accessToken", res.body.access_token);
+    bru.setVar("evaluator2Id", res.body.user.id);
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("jeton présent, pas de hash exposé", function () {
+    expect(res.body.access_token).to.be.a('string');
+    expect(res.body.user).to.not.have.property('password_hash');
+  });
+}

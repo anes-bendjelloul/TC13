@@ -1,0 +1,32 @@
+meta {
+  name: ERREUR titre manquant
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "structure_id": "{{structureId}}",
+    "number_of_positions": 1
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code d'erreur VALIDATION_ERROR", function () {
+    expect(res.body.error.code).to.equal("VALIDATION_ERROR");
+  });
+}

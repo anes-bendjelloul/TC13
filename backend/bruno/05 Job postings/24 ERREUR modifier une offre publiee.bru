@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR modifier une offre publiee
+  type: http
+  seq: 24
+}
+
+patch {
+  url: {{baseUrl}}/job-postings/{{postingId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "title": "X"
+  }
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+}

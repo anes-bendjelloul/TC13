@@ -1,0 +1,28 @@
+meta {
+  name: Enregistrer un second score (historique)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/match-assessments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "score": 78,
+    "scoring_version": "rag-v2"
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

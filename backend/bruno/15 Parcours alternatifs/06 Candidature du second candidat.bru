@@ -1,0 +1,33 @@
+meta {
+  name: Candidature du second candidat
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/applications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "candidate_id": "{{candidate2Id}}",
+    "job_posting_id": "{{postingId}}",
+    "cv_id": "{{foreignCvId}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("application2Id", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

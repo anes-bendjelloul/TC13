@@ -1,0 +1,21 @@
+meta {
+  name: Calendrier de l'evaluateur
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/interviews?status=COMPLETED
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

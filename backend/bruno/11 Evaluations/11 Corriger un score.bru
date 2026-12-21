@@ -1,0 +1,32 @@
+meta {
+  name: Corriger un score
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/criterion-scores/{{optionalScoreId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+body:json {
+  {
+    "score": 3,
+    "comment": "Après relecture de mes notes"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("corrigé", function () {
+    expect(res.body.score).to.equal(3);
+  });
+}

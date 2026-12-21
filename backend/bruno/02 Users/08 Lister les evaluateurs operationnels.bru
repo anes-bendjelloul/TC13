@@ -1,0 +1,26 @@
+meta {
+  name: Lister les evaluateurs operationnels
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/users?role=OPERATIONAL_EVALUATOR&size=50
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{internalToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("pagination", function () {
+    expect(res.body.items).to.be.an('array');
+    expect(res.body.total).to.be.at.least(2);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Le candidat suit sa candidature
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/applications/{{applicationId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{candidateToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

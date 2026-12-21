@@ -1,0 +1,36 @@
+meta {
+  name: ERREUR noter deux fois
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/criterion-scores
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+body:json {
+  {}
+}
+
+script:pre-request {
+  const ids = JSON.parse(bru.getVar("criteriaIds"));
+  const mandatory = bru.getVar("mandatoryCriterionId");
+  req.setBody({ scores: ids.map(id => ({ criterion_id: id, score: id === mandatory ? 2 : 4,
+    comment: id === mandatory ? "Anglais hésitant à l'oral" : null })) });
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+
+  test("code d'erreur DUPLICATE_SCORE", function () {
+    expect(res.body.error.code).to.equal("DUPLICATE_SCORE");
+  });
+}

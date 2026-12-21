@@ -1,0 +1,21 @@
+meta {
+  name: Marquer l'entretien realise
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/interviews/{{interviewId}}/complete
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

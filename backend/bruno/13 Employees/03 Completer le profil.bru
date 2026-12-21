@@ -1,0 +1,27 @@
+meta {
+  name: Completer le profil
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/employees/{{employeeId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "employment_status": "ON_PROBATION"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

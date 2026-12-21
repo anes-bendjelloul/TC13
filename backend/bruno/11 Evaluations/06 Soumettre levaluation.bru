@@ -1,0 +1,25 @@
+meta {
+  name: Soumettre l'evaluation
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/evaluations/{{evaluationId}}/submit
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("soumise", function () {
+    expect(res.body.submitted_at).to.be.a('string');
+  });
+}

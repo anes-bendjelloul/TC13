@@ -1,0 +1,33 @@
+meta {
+  name: Enregistrer un second candidat
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/candidates
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "first_name": "Karim",
+    "last_name": "Haddad",
+    "email": "karim.{{runId}}@example.com"
+  }
+}
+
+script:post-response {
+  bru.setVar("candidate2Id", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}
