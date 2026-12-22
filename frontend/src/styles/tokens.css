@@ -1,0 +1,40 @@
+:root {
+  /* Brand & Surfaces (DOXA Figma System) */
+  --doxa-obsidian: #0d100c;
+  --doxa-obsidian-elevated: #161a14;
+  --doxa-lime: #94e054;
+  --doxa-lime-hover: #83d442;
+  --doxa-lime-active: #74c434;
+  --doxa-focus-green: #2d5a1e;
+
+  --doxa-canvas: #eaece7;
+  --doxa-surface: #ffffff;
+  --doxa-surface-muted: #f5f6f3;
+
+  /* Text */
+  --doxa-text-primary: #111310;
+  --doxa-text-secondary: #5e645b;
+  --doxa-text-muted: #8a9087;
+  --doxa-text-on-dark-muted: #b3b8b0;
+
+  /* Borders & States */
+  --doxa-border: #c8ccc4;
+  --doxa-border-subtle: #e0e3dc;
+  --doxa-error: #dc2626;
+  --doxa-error-soft: #fef2f2;
+  --doxa-warning: #d97706;
+  --doxa-success: #16a34a;
+
+  /* Typography */
+  --doxa-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii */
+  --doxa-radius-sm: 8px;
+  --doxa-radius-md: 10px;
+  --doxa-radius-lg: 16px;
+  --doxa-radius-xl: 22px;
+  --doxa-radius-pill: 9999px;
+
+  /* Shadows */
+  --doxa-shadow-card: 0 12px 36px -8px rgba(13, 16, 12, 0.08), 0 2px 8px -2px rgba(13, 16, 12, 0.04);
+}
