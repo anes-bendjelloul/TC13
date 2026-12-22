@@ -140,7 +140,7 @@ Toutes les listes sont paginées.
 
 ## 4. Rôles et permissions
 
-Codes de rôle : `MANAGER`, `HR` (DRH), `RECRUITER`, `EVALUATION_COORDINATOR`, `EVALUATOR`, `CANDIDATE`.
+Codes de rôle : `MANAGER`, `HR` (DRH), `RECRUITER`, `EVALUATION_COORDINATOR`, `EVALUATOR`, `CANDIDATE`. **Un seul rôle par utilisateur** ([ADR-018](ARCHITECTURE-DECISIONS.md#adr-018--un-seul-rôle-par-utilisateur)) : le JWT porte ce rôle unique.
 
 Légende : ✅ autorisé · 🔸 autorisé avec restriction sur la ressource · — interdit.
 
@@ -549,7 +549,11 @@ POST /api/v1/job-postings/jp1…/decisions
 
 ### 5.10 Notifications — Phase 6
 
-Module backend : `notifications`.
+Module backend : `notifications`. ✅ **Implémenté le 2026-12-22** (`backend/app/modules/notifications/`, tests `backend/tests/integration/test_notifications.py`) ; reste 🟡 à valider par le Frontend et l'IA.
+
+Réponse d'une notification : `id`, `event_type`, `title`, `message`, `related_entity_type`, `related_entity_id`, `read_at`, `created_at`. `POST /notifications/me/read-all` renvoie `{"updated": n}`. Une notification d'un autre utilisateur renvoie **404**.
+
+Événements émis (destinataires) : `recruitment_request.submitted` (DRH) · `recruitment_request.approved` / `.rejected` / `.clarification_requested` (manager) · `job_posting.submitted` (DRH) · `job_posting.approved` / `.changes_requested` (recruteur) · `application.forwarded_to_hr` (DRH) · `interview.proposed` / `.confirmed` / `.cancelled` (candidat + évaluateurs affectés) · `interview.evaluator_assigned` / `.evaluator_removed` (évaluateur) · `interview.reschedule_requested` (coordinateurs) · `decision.approval_requested` (manager) · `decision.finalized` (DRH + recruteur). L'auteur d'une action n'est jamais notifié de sa propre action.
 
 | Méthode | Chemin | Accès | Description |
 |---|---|---|---|

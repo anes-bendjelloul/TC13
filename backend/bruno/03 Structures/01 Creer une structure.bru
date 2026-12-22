@@ -1,0 +1,32 @@
+meta {
+  name: Creer une structure
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/structures
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "name": "Département Commercial {{runId}}",
+    "description": "Ouest du pays"
+  }
+}
+
+script:post-response {
+  bru.setVar("structureId", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

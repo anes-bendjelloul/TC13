@@ -1,0 +1,21 @@
+meta {
+  name: ERREUR liste par un manager
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/employees
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

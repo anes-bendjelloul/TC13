@@ -1,0 +1,28 @@
+meta {
+  name: ERREUR offre inconnue
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/applications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "candidate_id": "{{candidateId}}",
+    "job_posting_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+tests {
+  test("HTTP 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

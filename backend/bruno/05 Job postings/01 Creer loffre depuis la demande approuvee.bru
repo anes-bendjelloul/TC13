@@ -1,0 +1,47 @@
+meta {
+  name: Creer l'offre depuis la demande approuvee
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/job-postings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "recruitment_request_id": "{{requestId}}",
+    "location": "Oran",
+    "description": "Rejoignez l'équipe commerciale Ouest",
+    "required_documents": [
+      "CV",
+      "COVER_LETTER"
+    ],
+    "distribution_channels": [
+      "INTERNAL",
+      "JOB_BOARD"
+    ],
+    "closing_date": "2027-12-31"
+  }
+}
+
+script:post-response {
+  bru.setVar("postingId", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test("brouillon v1", function () {
+    expect(res.body.status).to.equal('DRAFT');
+    expect(res.body.version).to.equal(1);
+  });
+}

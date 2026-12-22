@@ -1,0 +1,33 @@
+meta {
+  name: DRH approuve
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}/review
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "action": "APPROVE",
+    "comment": "Besoin justifié"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("APPROVED et décideur tracé", function () {
+    expect(res.body.status).to.equal('APPROVED');
+    expect(res.body.decided_by).to.equal(bru.getVar('hrId'));
+  });
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Deposer le CV
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/documents
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:multipart-form {
+  candidate_id: {{candidateId}}
+  document_type: CV
+  file: @file(fixtures/cv-sarah.pdf)
+}
+
+script:post-response {
+  bru.setVar("cvId", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test("clé de stockage non exposée", function () {
+    expect(res.body).to.not.have.property('storage_key');
+  });
+}

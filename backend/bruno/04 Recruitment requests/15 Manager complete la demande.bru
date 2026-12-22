@@ -1,0 +1,27 @@
+meta {
+  name: Manager complete la demande
+  type: http
+  seq: 15
+}
+
+patch {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "constraints": "Déplacements fréquents à Tlemcen"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

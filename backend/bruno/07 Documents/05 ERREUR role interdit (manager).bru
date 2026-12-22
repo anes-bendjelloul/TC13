@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR role interdit (manager)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/documents
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:multipart-form {
+  candidate_id: {{candidateId}}
+  document_type: CV
+  file: @file(fixtures/cv-sarah.pdf)
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

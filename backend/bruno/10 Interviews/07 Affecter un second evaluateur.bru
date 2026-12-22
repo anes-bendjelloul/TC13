@@ -1,0 +1,27 @@
+meta {
+  name: Affecter un second evaluateur
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/interviews/{{interviewId}}/evaluators
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{internalToken}}
+}
+
+body:json {
+  {
+    "evaluator_id": "{{evaluator2Id}}"
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

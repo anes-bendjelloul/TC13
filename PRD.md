@@ -2,7 +2,7 @@
 
 | Élément | Valeur |
 |---|---|
-| Version | **1.3-draft** (aucune exigence de la v1.0 retirée — voir [§16](#16-historique-des-versions)) |
+| Version | **1.4-draft** (aucune exigence de la v1.0 retirée — voir [§16](#16-historique-des-versions)) |
 | Statut | Document produit de référence — **à valider par l'équipe complète** (Backend, Frontend, Agentic AI, UI/UX) |
 | Source principale | Cahier des charges Training Camp XIII et son annexe de témoignages (document non présent dans le dépôt) |
 | Projet | Plateforme interne de gestion du processus de recrutement de DOXA |
@@ -77,7 +77,7 @@ Le Backend est la **source de vérité** : il applique les règles métier, cont
 | `EVALUATOR` | Évaluateur opérationnel | Déclarer ses disponibilités, conduire les entretiens, remplir les grilles d'évaluation |
 | `CANDIDATE` | Candidat | Après invitation : activer son compte, consulter ses candidatures, choisir un créneau, demander un report |
 
-- Les rôles sont attribués via RBAC. Un utilisateur peut cumuler plusieurs rôles si l'organisation le permet.
+- Les rôles sont attribués via RBAC. ✅ **Un utilisateur a exactement un rôle** (décision du binôme Backend du 2026-12-22, [ADR-018](docs/ARCHITECTURE-DECISIONS.md#adr-018--un-seul-rôle-par-utilisateur)) ; une personne qui exerce deux fonctions dispose de deux comptes.
 - Les permissions sont vérifiées **sur chaque ressource**, pas seulement sur le nom du rôle (ex. un manager ne voit que ses demandes).
 - ❓ Q1 : qui crée les comptes internes (rôle `ADMIN` technique ou DRH) ?
 
@@ -450,7 +450,7 @@ Quand le recruteur propose `no_candidate_selected` avec une justification, alors
 
 Hypothèses de conception (reprises de la v1.0, à valider) :
 
-1. Un utilisateur peut posséder plusieurs rôles ; le compte candidat est lié au profil candidat par `Candidate.user_id` nullable et unique.
+1. Un utilisateur possède **un seul rôle** ([ADR-018](docs/ARCHITECTURE-DECISIONS.md#adr-018--un-seul-rôle-par-utilisateur)) ; le compte candidat est lié au profil candidat par `Candidate.user_id` nullable et unique.
 2. Une invitation crée ou active le compte candidat ; elle ne crée pas de nouvelle candidature.
 3. Un créneau proposé est temporaire et expire ; un seul créneau peut être confirmé par entretien.
 4. Une candidature peut avoir plusieurs entretiens successifs.
@@ -493,3 +493,4 @@ La liste des questions métier sur les données (Q1 à Q18, Q22, Q23, Q25 à Q28
 | 1.1-draft | 2026-12-21 | Ajout : parties prenantes, diagramme et tableau des neuf étapes, exigences identifiées (FR-/NFR-), règles métier (BR-), origine CDC/équipe, scénarios d'acceptation, glossaire. Alignement des noms avec l'ERD V6 (décisions multi-candidats, demandes de report, versions validées par la DRH). Aucun contenu de la v1.0 retiré |
 | 1.2-draft | 2026-12-21 | Nettoyage documentaire : liens vers les documents déplacés (`docs/API-CONTRACT.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE-DECISIONS.md`) ; objectif de performance non validé remplacé par la question Q24. Aucune exigence modifiée |
 | 1.3-draft | 2026-12-21 | Revue finale de la Phase 0 : email limité à l'invitation au MVP (Q20 tranchée) ; grille d'évaluation préparée par le manager ; FR-REQ-03 passée en Must [CDC] ; plusieurs lieux par demande ; conflits d'entretien vérifiés pour le candidat et les évaluateurs ; décision révisée réapprouvée par les deux ; pas de suppléants au MVP ; BR-26 à BR-28 ; AC-07, AC-08 précisés et AC-13 à AC-16 ajoutés |
+| 1.4-draft | 2026-12-22 | Un seul rôle par utilisateur (§4 et hypothèse 1, ADR-018). Aucune autre exigence modifiée |

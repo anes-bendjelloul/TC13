@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR nouvelle decision apres finalisation
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/decisions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "decision": "HIRE"
+  }
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: ERREUR cycle de structures
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/structures/{{structureId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "parent_structure_id": "{{childStructureId}}"
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code d'erreur BUSINESS_RULE_VIOLATION", function () {
+    expect(res.body.error.code).to.equal("BUSINESS_RULE_VIOLATION");
+  });
+}

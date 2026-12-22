@@ -1,0 +1,25 @@
+meta {
+  name: Consulter l'employe
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/employees/{{employeeId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("numéro généré", function () {
+    expect(res.body.employee_number).to.match(/^EMP-/);
+  });
+}

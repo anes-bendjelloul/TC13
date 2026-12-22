@@ -1,0 +1,71 @@
+meta {
+  name: Creer une demande avec ses competences (manager)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "structure_id": "{{structureId}}",
+    "title": "Chargé de clientèle",
+    "reason": "ACTIVITY_INCREASE",
+    "number_of_positions": 1,
+    "contract_type": "CDI",
+    "desired_start_date": "2027-04-01",
+    "urgency": "HIGH",
+    "need_summary": "Deux nouveaux contrats dans l'Ouest",
+    "missions": [
+      "Suivre le portefeuille clients",
+      "Prospecter à Oran et Tlemcen"
+    ],
+    "experience_level": "1 à 3 ans",
+    "skills": [
+      {
+        "name": "Anglais",
+        "family": "TECHNICAL",
+        "category": "MUST_HAVE",
+        "needed_day_one": true
+      },
+      {
+        "name": "Relation client",
+        "family": "BEHAVIORAL",
+        "category": "MUST_HAVE",
+        "needed_day_one": true
+      },
+      {
+        "name": "Outils CRM",
+        "family": "TECHNICAL",
+        "category": "NICE_TO_HAVE",
+        "learnable_after_hiring": true,
+        "learning_time": "3 semaines",
+        "internal_training": true,
+        "justification": "S'apprend rapidement en interne"
+      }
+    ]
+  }
+}
+
+script:post-response {
+  bru.setVar("requestId", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test("brouillon avec 3 compétences", function () {
+    expect(res.body.status).to.equal('DRAFT');
+    expect(res.body.skills.length).to.equal(3);
+  });
+}

@@ -1,0 +1,39 @@
+meta {
+  name: Creer un compte (DRH)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "first_name": "Nouveau",
+    "last_name": "Compte",
+    "email": "User.{{runId}}@dev.doxa.dz",
+    "password": "Password123!",
+    "role": "RECRUITER"
+  }
+}
+
+script:post-response {
+  bru.setVar("createdUserId", res.body.id);
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test("email en minuscules", function () {
+    expect(res.body.email).to.equal(res.body.email.toLowerCase());
+  });
+}

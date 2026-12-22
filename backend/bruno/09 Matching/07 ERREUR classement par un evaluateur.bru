@@ -1,0 +1,21 @@
+meta {
+  name: ERREUR classement par un evaluateur
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/job-postings/{{postingId}}/match-ranking
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{evaluatorToken}}
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

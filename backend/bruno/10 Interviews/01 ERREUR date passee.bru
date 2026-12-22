@@ -1,0 +1,31 @@
+meta {
+  name: ERREUR date passee
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/interviews
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{internalToken}}
+}
+
+body:json {
+  {
+    "application_id": "{{applicationId}}",
+    "scheduled_at": "2020-01-01T10:00:00+01:00",
+    "evaluator_ids": [
+      "{{evaluatorId}}"
+    ]
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}

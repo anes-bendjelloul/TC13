@@ -1,0 +1,27 @@
+meta {
+  name: Modifier sa demande
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "team_context": "Équipe de 6 commerciaux"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

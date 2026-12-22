@@ -1,0 +1,31 @@
+meta {
+  name: Generer les criteres depuis les competences
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/job-postings/{{postingId}}/criteria/from-skills
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+script:post-response {
+  bru.setVar("criteriaIds", JSON.stringify(res.body.map(c => c.id)));
+  bru.setVar("mandatoryCriterionId", res.body.find(c => c.is_mandatory).id);
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("3 critères, MUST_HAVE obligatoires", function () {
+    expect(res.body.length).to.equal(3);
+    expect(res.body.filter(c => c.is_mandatory).length).to.equal(2);
+  });
+}

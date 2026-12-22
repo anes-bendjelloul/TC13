@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR role interdit (DRH)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/job-postings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+body:json {
+  {
+    "recruitment_request_id": "{{requestId}}"
+  }
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

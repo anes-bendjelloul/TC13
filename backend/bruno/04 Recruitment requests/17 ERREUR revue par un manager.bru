@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR revue par un manager
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}/review
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "action": "APPROVE"
+  }
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+}

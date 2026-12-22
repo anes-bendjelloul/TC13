@@ -1,0 +1,28 @@
+meta {
+  name: ERREUR mot de passe actuel faux
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/change-password
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{createdUserToken}}
+}
+
+body:json {
+  {
+    "current_password": "Password123!",
+    "new_password": "Other123456!"
+  }
+}
+
+tests {
+  test("HTTP 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}

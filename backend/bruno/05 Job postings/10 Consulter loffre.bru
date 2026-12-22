@@ -1,0 +1,21 @@
+meta {
+  name: Consulter l'offre
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/job-postings/{{postingId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,27 @@
+meta {
+  name: ERREUR preselection sans motif
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/screen
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "decision": "SHORTLIST"
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+}

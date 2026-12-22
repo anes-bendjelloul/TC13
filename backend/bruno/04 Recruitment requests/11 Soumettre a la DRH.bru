@@ -1,0 +1,25 @@
+meta {
+  name: Soumettre a la DRH
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}/submit
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("SUBMITTED", function () {
+    expect(res.body.status).to.equal('SUBMITTED');
+  });
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Historique d'une candidature
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/audit-logs?entity_type=application&entity_id={{applicationId}}&size=100
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("décision tracée", function () {
+    const a = res.body.items.map(i => i.action);
+    expect(a).to.include('decision.finalized');
+    expect(a).to.include('application.shortlisted');
+  });
+}

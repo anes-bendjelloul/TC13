@@ -1,0 +1,28 @@
+meta {
+  name: Preselection du second candidat
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/applications/{{application2Id}}/screen
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "decision": "SHORTLIST",
+    "reason": "Profil à rencontrer"
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,35 @@
+meta {
+  name: ERREUR role interdit (manager)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "first_name": "A",
+    "last_name": "B",
+    "email": "y.{{runId}}@dev.doxa.dz",
+    "password": "Password123!",
+    "role": "HR"
+  }
+}
+
+tests {
+  test("HTTP 403", function () {
+    expect(res.status).to.equal(403);
+  });
+
+  test("code d'erreur FORBIDDEN", function () {
+    expect(res.body.error.code).to.equal("FORBIDDEN");
+  });
+}

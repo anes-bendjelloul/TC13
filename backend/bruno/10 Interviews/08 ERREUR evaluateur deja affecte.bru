@@ -1,0 +1,31 @@
+meta {
+  name: ERREUR evaluateur deja affecte
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/interviews/{{interviewId}}/evaluators
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{internalToken}}
+}
+
+body:json {
+  {
+    "evaluator_id": "{{evaluator2Id}}"
+  }
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+
+  test("code d'erreur EVALUATOR_ALREADY_ASSIGNED", function () {
+    expect(res.body.error.code).to.equal("EVALUATOR_ALREADY_ASSIGNED");
+  });
+}

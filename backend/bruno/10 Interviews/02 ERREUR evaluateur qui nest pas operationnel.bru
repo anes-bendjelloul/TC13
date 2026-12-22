@@ -1,0 +1,39 @@
+meta {
+  name: ERREUR evaluateur qui n'est pas operationnel
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/interviews
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{internalToken}}
+}
+
+body:json {
+  {
+    "application_id": "{{applicationId}}",
+    "scheduled_at": "{{futureDate}}",
+    "evaluator_ids": [
+      "{{managerId}}"
+    ]
+  }
+}
+
+script:pre-request {
+  bru.setVar("futureDate", new Date(Date.now() + 7 * 86400000).toISOString());
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.status).to.equal(422);
+  });
+
+  test("code d'erreur INVALID_EVALUATOR", function () {
+    expect(res.body.error.code).to.equal("INVALID_EVALUATOR");
+  });
+}

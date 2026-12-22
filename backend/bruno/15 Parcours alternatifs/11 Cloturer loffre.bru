@@ -1,0 +1,25 @@
+meta {
+  name: Cloturer l'offre
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/job-postings/{{postingId}}/close
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{hrToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("CLOSED", function () {
+    expect(res.body.status).to.equal('CLOSED');
+  });
+}

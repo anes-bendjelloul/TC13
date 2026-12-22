@@ -1,0 +1,31 @@
+meta {
+  name: ERREUR modification apres soumission
+  type: http
+  seq: 12
+}
+
+patch {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "title": "X"
+  }
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+
+  test("code d'erreur INVALID_STATE", function () {
+    expect(res.body.error.code).to.equal("INVALID_STATE");
+  });
+}

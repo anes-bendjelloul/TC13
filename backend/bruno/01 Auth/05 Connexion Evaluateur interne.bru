@@ -1,0 +1,37 @@
+meta {
+  name: Connexion Evaluateur interne
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{internalEmail}}",
+    "password": "{{devPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("internalToken", res.body.access_token);
+    bru.setEnvVar("accessToken", res.body.access_token);
+    bru.setVar("internalId", res.body.user.id);
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("jeton présent, pas de hash exposé", function () {
+    expect(res.body.access_token).to.be.a('string');
+    expect(res.body.user).to.not.have.property('password_hash');
+  });
+}

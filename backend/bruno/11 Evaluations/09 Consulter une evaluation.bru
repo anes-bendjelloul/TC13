@@ -1,0 +1,21 @@
+meta {
+  name: Consulter une evaluation
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/evaluations/{{evaluationId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

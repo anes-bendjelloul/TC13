@@ -1,0 +1,21 @@
+meta {
+  name: ERREUR confirmer deux fois
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/interviews/{{interviewId}}/confirm
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{candidateToken}}
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+}

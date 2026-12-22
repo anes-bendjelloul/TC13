@@ -495,6 +495,8 @@ Conventions communes :
 
 **USER_ROLES** — association N–N ; PK `(user_id, role_id)` ; `assigned_at` NN.
 
+> ⚠️ **Remplacé le 2026-12-22 ([ADR-018](../ARCHITECTURE-DECISIONS.md#adr-018--un-seul-rôle-par-utilisateur))** : un utilisateur a **un seul rôle**, stocké dans `USERS.role` (contrainte `CHECK`). `ROLES` et `USER_ROLES` ne sont pas créées. Le diagramme ci-dessus sera mis à jour avec le coéquipier BD.
+
 ### 4.2 Demandes — module `recruitment` (étapes 1–2)
 
 **RECRUITMENT_REQUESTS**
@@ -850,7 +852,7 @@ Règles d'approbation :
 
 | Relation | Cardinalité | Colonne | Remarque |
 |---|---|---|---|
-| USERS – ROLES | N–N | `USER_ROLES` | Un utilisateur peut cumuler des rôles ✅ |
+| USERS – ROLES | ~~N–N~~ | `USERS.role` | ⛔ Remplacé : un seul rôle par utilisateur ([ADR-018](../ARCHITECTURE-DECISIONS.md#adr-018--un-seul-rôle-par-utilisateur)) |
 | USERS → RECRUITMENT_REQUESTS | 1–N | `manager_id` | |
 | RECRUITMENT_REQUESTS → REQUEST_REVIEWS | 1–N | `request_id` | Historique |
 | RECRUITMENT_REQUESTS → RECRUITMENT_REQUEST_LOCATIONS | 1–1..N | `request_id` | Total des postes = somme des lieux |

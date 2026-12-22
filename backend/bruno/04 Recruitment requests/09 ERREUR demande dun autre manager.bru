@@ -1,0 +1,21 @@
+meta {
+  name: ERREUR demande d'un autre manager
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{manager2Token}}
+}
+
+tests {
+  test("HTTP 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

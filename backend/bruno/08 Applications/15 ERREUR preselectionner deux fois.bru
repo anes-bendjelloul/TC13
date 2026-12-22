@@ -1,0 +1,32 @@
+meta {
+  name: ERREUR preselectionner deux fois
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/screen
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:json {
+  {
+    "decision": "REJECT",
+    "reason": "changement d'avis"
+  }
+}
+
+tests {
+  test("HTTP 409", function () {
+    expect(res.status).to.equal(409);
+  });
+
+  test("code d'erreur INVALID_STATE", function () {
+    expect(res.body.error.code).to.equal("INVALID_STATE");
+  });
+}

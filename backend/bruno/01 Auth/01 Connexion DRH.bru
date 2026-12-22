@@ -1,0 +1,41 @@
+meta {
+  name: Connexion DRH
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{hrEmail}}",
+    "password": "{{devPassword}}"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:8000/api/v1
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("hrToken", res.body.access_token);
+    bru.setEnvVar("accessToken", res.body.access_token);
+    bru.setVar("hrId", res.body.user.id);
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+  
+  test("jeton présent, pas de hash exposé", function () {
+    expect(res.body.access_token).to.be.a('string');
+    expect(res.body.user).to.not.have.property('password_hash');
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Resoumettre
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/recruitment-requests/{{requestId}}/submit
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: ERREUR type de fichier interdit
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/documents
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+body:multipart-form {
+  candidate_id: {{candidateId}}
+  document_type: OTHER
+  file: @file(fixtures/malware.exe)
+}
+
+tests {
+  test("HTTP 400", function () {
+    expect(res.status).to.equal(400);
+  });
+
+  test("code d'erreur UNSUPPORTED_FILE_TYPE", function () {
+    expect(res.body.error.code).to.equal("UNSUPPORTED_FILE_TYPE");
+  });
+}

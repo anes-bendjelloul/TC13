@@ -27,6 +27,7 @@ Documents liés : [PRD](../PRD.md) · [ERD](architecture/ERD.md) · [Architectur
 | [015](#adr-015--décisions-avec-plusieurs-candidats-retenus) | Plusieurs candidats retenus | 🟡 |
 | [016](#adr-016--pytest-et-bruno) | Pytest + Bruno | ✅ |
 | [017](#adr-017--arborescence-backend-simplifiée) | Arborescence backend simplifiée | ✅ (2 points 🟡) |
+| [018](#adr-018--un-seul-rôle-par-utilisateur) | Un seul rôle par utilisateur | ✅ |
 
 ---
 
@@ -264,3 +265,15 @@ Approbations : exactement une DRH et une du manager auteur de la demande **par t
 **Raisons.** Une structure simple et prévisible pour des développeurs qui apprennent et pour les autres équipes.
 
 **Statut.** ✅ (points 1 et 2 🟡)
+
+## ADR-018 — Un seul rôle par utilisateur
+
+**Contexte.** Le PRD (v1.3) et l'ERD prévoyaient qu'un utilisateur puisse cumuler plusieurs rôles (`ROLES`, `USER_ROLES`). Le code implémenté stocke un seul rôle dans `users.role`, et le JWT porte ce rôle.
+
+**Décision (✅, binôme Backend, 2026-12-22).** Chaque utilisateur a **exactement un rôle**, stocké dans `users.role` avec une contrainte `CHECK`. Pas de tables `ROLES` ni `USER_ROLES`. Une personne qui exerce deux fonctions dispose de deux comptes.
+
+**Raisons.** Contrôle d'accès plus simple à lire et à tester (`require_roles`), un JWT sans ambiguïté, et le code existant est déjà construit ainsi.
+
+**Conséquences.** PRD §4 et hypothèse 1 mis à jour (v1.4) ; ERD : `USER_ROLES` marquée comme remplacée. Les **noms** des rôles ne changent pas avec cette décision : l'écart entre le PRD (`EVALUATION_COORDINATOR`, `EVALUATOR`) et le code (`INTERNAL_EVALUATOR`, `OPERATIONAL_EVALUATOR`, plus `EMPLOYEE`) reste ❓ ouvert.
+
+**Statut.** ✅ Acceptée.

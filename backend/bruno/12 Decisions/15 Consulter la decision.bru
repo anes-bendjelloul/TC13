@@ -1,0 +1,21 @@
+meta {
+  name: Consulter la decision
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/decisions/{{decisionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{recruiterToken}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
